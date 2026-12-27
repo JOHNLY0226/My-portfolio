@@ -45,43 +45,27 @@ export default function Contact() {
   ];
 
   return (
-    <section
-      id="contact"
-      className="relative min-h-screen py-20 overflow-hidden scroll-mt-16"
-      style={{ 
-        background: "#070707",
-        paddingInline: "3%",
-      }}
-    >
-      {/* Thin top divider */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-[#241E1E]" />
-
-      {/* Faint background grid */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-40"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(239, 43, 45, 0.28) 1px, transparent 1px), linear-gradient(90deg, rgba(239, 43, 45, 0.28) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-        }}
-      />
-
-      <div className="relative z-10">
+    <section id="contact" className="contact-section px-[3%] py-16">
+      <div className="max-w-[1400px] mx-auto">
         {/* Two column layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 mb-16">
-          {/* Left column */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-12">
+          {/* Left column - Heading, text and buttons */}
           <div className="flex flex-col justify-center">
-            {/* Heading with red plus */}
+            {/* Stacked heading with red plus */}
             <div className="mb-6">
-              <div className="flex items-start gap-4 mb-4">
-                <span className="text-[#EF2B2D] text-4xl font-bold leading-none">+</span>
-                <h2
-                  className="text-5xl md:text-6xl lg:text-7xl font-bold uppercase leading-none tracking-tight text-white"
-                  style={{ fontFamily: "var(--font-oswald)" }}
-                >
-                  LET'S WORK<br />TOGETHER
-                </h2>
-              </div>
+              <h2 
+                className="text-[clamp(4rem,8vw,8rem)] font-bold uppercase leading-[0.9] tracking-tight"
+                style={{ 
+                  fontFamily: "var(--font-oswald)",
+                  wordBreak: "break-word",
+                  overflowWrap: "break-word"
+                }}
+              >
+                LET'S WORK
+                <br />
+                TOGETHER
+                <span className="inline-block ml-3 text-[#EF2B2D] align-middle">+</span>
+              </h2>
             </div>
 
             <p className="text-xl text-zinc-400 mb-8 leading-relaxed max-w-xl">
@@ -130,55 +114,49 @@ export default function Contact() {
           </div>
 
           {/* Right column - Social links */}
-          <div className="flex flex-col justify-center">
-            {socialLinks.map((link, index) => (
-              <div key={link.platform}>
-                <a
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between py-6 transition-colors hover:text-[#EF2B2D] focus:outline-none focus:text-[#EF2B2D] focus:ring-2 focus:ring-[#EF2B2D] focus:ring-offset-2 focus:ring-offset-[#070707] rounded"
-                >
-                  <div className="flex items-center gap-4">
-                    {/* Icon with red outline */}
-                    <div className="w-12 h-12 rounded-full border-2 border-[#EF2B2D] flex items-center justify-center text-white group-hover:bg-[#EF2B2D] group-focus:bg-[#EF2B2D] transition-colors">
-                      {link.icon}
-                    </div>
-
-                    {/* Platform and handle */}
-                    <div>
-                      <div
-                        className="text-xl font-bold uppercase text-white"
-                        style={{ fontFamily: "var(--font-oswald)" }}
-                      >
-                        {link.platform}
-                      </div>
-                      <div className="text-zinc-500">@{link.handle}</div>
-                    </div>
+          <div className="flex flex-col justify-center space-y-6">
+            {socialLinks.map((link) => (
+              <a
+                key={link.platform}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between py-4 transition-colors hover:text-[#EF2B2D] focus:outline-none focus:text-[#EF2B2D] focus:ring-2 focus:ring-[#EF2B2D] focus:ring-offset-2 focus:ring-offset-[#070707] rounded"
+              >
+                <div className="flex items-center gap-4">
+                  {/* Icon with red outline */}
+                  <div className="w-12 h-12 rounded-full border-2 border-[#EF2B2D] flex items-center justify-center text-white group-hover:bg-[#EF2B2D] group-focus:bg-[#EF2B2D] transition-colors">
+                    {link.icon}
                   </div>
 
-                  {/* Arrow */}
-                  <svg
-                    className="w-6 h-6 text-zinc-600 transition-transform group-hover:translate-x-2 group-hover:text-[#EF2B2D] group-focus:translate-x-2 group-focus:text-[#EF2B2D]"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </a>
+                  {/* Platform and handle */}
+                  <div>
+                    <div
+                      className="text-xl font-bold uppercase text-white"
+                      style={{ fontFamily: "var(--font-oswald)" }}
+                    >
+                      {link.platform}
+                    </div>
+                    <div className="text-zinc-500">@{link.handle}</div>
+                  </div>
+                </div>
 
-                {/* Divider (not after last item) */}
-                {index < socialLinks.length - 1 && (
-                  <div className="h-px bg-[#241E1E]" />
-                )}
-              </div>
+                {/* Arrow */}
+                <svg
+                  className="w-6 h-6 text-zinc-600 transition-transform group-hover:translate-x-2 group-hover:text-[#EF2B2D] group-focus:translate-x-2 group-focus:text-[#EF2B2D]"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
             ))}
           </div>
         </div>
 
         {/* Footer copyright */}
-        <p className="text-center text-zinc-500 text-sm">
+        <p className="text-center text-zinc-500 text-sm pt-8 border-t border-zinc-800">
           © 2026 Johnly Carable. All rights reserved.
         </p>
       </div>

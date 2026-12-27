@@ -1,7 +1,7 @@
 "use client";
 
 import type { PointerEvent } from "react";
-import ElectricBorder from "../ui/ElectricBorder";
+import SpecularButton from "../ui/SpecularButton";
 
 const STATS = [
   ["03+", "Projects"],
@@ -16,6 +16,18 @@ function spotlight(e: PointerEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--y", `${e.clientY - box.top}px`);
 }
 
+function scrollToProjects() {
+  const projects = document.getElementById("projects");
+  if (!projects) return;
+  
+  // Check for reduced motion preference
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  
+  projects.scrollIntoView({ 
+    behavior: prefersReducedMotion ? "instant" : "smooth" 
+  });
+}
+
 export default function HeroPoster() {
   return (
     <section className="hero" onPointerMove={spotlight}>
@@ -28,16 +40,21 @@ export default function HeroPoster() {
       <img className="portrait" src="/images/portrait.png" alt="Johnly Carable" />
 
       <div className="intro">
-        <p className="subtitle">IT Student / Full-Stack Developer</p>
-        <p className="hello">Hello, I’m</p>
+        <p className="hello">Hello, I'm</p>
         <h2>Johnly<br />Carable</h2>
         <p className="bio">
           Crafting elegant digital experiences with modern web technologies.
           Passionate about clean code and thoughtful design.
         </p>
-        <ElectricBorder color="#EF2B2D" speed={1} chaos={0.1} borderRadius={12}>
-          <a href="#projects">See my projects</a>
-        </ElectricBorder>
+        <SpecularButton
+          size="lg"
+          textColor="#ffffff"
+          lineColor="#EF2B2D"
+          followMouse
+          onClick={scrollToProjects}
+        >
+          See my projects
+        </SpecularButton>
       </div>
 
       <dl className="stats">

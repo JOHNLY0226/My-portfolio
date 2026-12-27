@@ -18,9 +18,15 @@ Static assets served directly by Next.js.
   
 - **`certificates/professional/`** - Professional certification images
   - Use lowercase with hyphens: `cert-name.png`
+  - For professional certifications (largest cards, red border)
+  
+- **`certificates/courses/`** - Course completion certificates
+  - Use lowercase with hyphens: `course-name.png`
+  - For courses (medium cards, white border, 3 per row)
   
 - **`certificates/events/`** - Event and seminar certificate images
   - Use lowercase with hyphens: `event-name.png`
+  - For events (compact cards, gray border, 4 per row)
 
 ### `/components/`
 
@@ -103,6 +109,28 @@ Next.js App Router files (do not move).
    }
    ```
 
+3. Cards display: 2 per row on desktop, 1 on mobile, red border, "Certified" badge
+
+### Adding a Course
+
+1. **Add the certificate image** to `/public/certificates/courses/`
+   - Filename: `course-name.png` (lowercase, hyphens)
+   
+2. **Update** `/data/achievements.ts` in the `courses` array:
+   ```typescript
+   {
+     id: "course-id",
+     title: "Course Title",
+     organization: "Provider Name",
+     date: "Month YYYY", // or "" if unknown
+     image: "/certificates/courses/course-name.png",
+     group: "course",
+     verifyLink: "https://verification-url.com", // optional
+   }
+   ```
+
+3. Cards display: 3 per row on desktop, 1 on mobile, white border, "Course" badge
+
 ### Adding an Event or Seminar
 
 1. **Add the certificate image** to `/public/certificates/events/`
@@ -122,7 +150,8 @@ Next.js App Router files (do not move).
    }
    ```
 
-3. The Events section will automatically appear once you add entries.
+3. Cards display: 4 per row on desktop, 1 on mobile, gray border, "Event" badge
+4. The Events section will automatically appear once you add entries.
 
 ### Updating Your Resume
 

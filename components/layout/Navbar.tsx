@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const navLinks = [
   { name: "Projects", href: "#projects" },
@@ -16,10 +16,75 @@ export default function Navbar() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [underlineStyle, setUnderlineStyle] = useState<{ left: number; width: number } | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const clickedLinkRef = useRef<string | null>(null);
+  const linksRef = useRef<Map<string, HTMLAnchorElement>>(new Map());
 
-  useEffect(() => {
-    const handleScroll = () => {
-      // Navbar visibility - invisible at top, fades in on scroll
+  // Calculate which section is active based on scroll position
+  const calculateActiveSection = () => {
+    const viewportHeight = window.innerHeight;
+    const scrollY = window.scrollY;
+    const scrollHeight = document.documentElement.scrollHeight;
+    const detectionLine = viewportHeight * 0.35; // 35% down the viewport
+
+    // At the very bottom, always highlight Contact
+    if (scrollY + viewportHeight >= scrollHeight - 10) {
+      return "#contact";
+    }
+
+    // In the hero section (before first section), highlight nothing
+    const firstSection = document.getElementById("projects");
+    if (firstSection && firstSection.getBoundingClientRect().top > detectionLine) {
+      return "";
+    }
+
+    // Find the last section whose top has passed the detection line
+    let lastPassedSection = "";
+    for (const link of navLinks) {
+      const sectionId = link.href.substring(1);
+      const element = document.getElementById(sectionId);
+      if (element) {
+        const rect = element.getBoundingClientRect();
+        // Section's top has passed the detection line
+        if (rect.top <= detectionLine) {
+          lastPassedSection = link.href;
+        }
+      }
+    }
+
+    return lastPassedSection;
+  };
+
+  // Update underline position based on active link
+  const updateUnderlinePosition = (targetHref: string) => {
+    if (!targetHref) {
+      setUnderlineStyle(null);
+      return;
+    }
+
+    const linkElement = linksRef.current.get(targetHref);
+    if (linkElement) {
+      const navContainer = linkElement.parentElement;
+      if (navContainer) {
+        const navRect = navContainer.getBoundingClientRect();
+        const linkRect = linkElement.getBoundingClientRect();
+        setUnderlineStyle({
+          left: linkRect.left - navRect.left,
+          width: linkRect.width,
+        });
+      }
+    }
+  };
+
+  // Handle scroll with requestAnimationFrame
+  const handleScroll = () => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+    }
+
+    rafRef.current = requestAnimationFrame(() => {
+      // Navbar visibility
       setScrolled(window.scrollY > 10);
 
       // Scroll progress
@@ -27,25 +92,66 @@ export default function Navbar() {
       const progress = (window.scrollY / windowHeight) * 100;
       setScrollProgress(progress);
 
-      // Active section detection
-      const sections = navLinks.map((link) => link.href.substring(1));
+      // Don't update active section if user just clicked a link
+      if (clickedLinkRef.current) {
+        return;
+      }
 
-      for (const sectionId of sections) {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 100 && rect.bottom >= 100) {
-            setActiveSection(`#${sectionId}`);
-            break;
-          }
+      // Active section detection
+      const newActiveSection = calculateActiveSection();
+      setActiveSection(newActiveSection);
+      updateUnderlinePosition(newActiveSection);
+    });
+  };
+
+  // Handle link click
+  const handleLinkClick = (href: string) => {
+    // Immediately move underline to clicked link
+    setActiveSection(href);
+    updateUnderlinePosition(href);
+    
+    // Prevent scroll-based updates for a short time
+    clickedLinkRef.current = href;
+    
+    // Allow scroll-based updates after animation completes
+    setTimeout(() => {
+      clickedLinkRef.current = null;
+    }, 1000);
+
+    // Close mobile menu
+    setMobileMenuOpen(false);
+  };
+
+  // Handle resize
+  const handleResize = () => {
+    if (activeSection) {
+      updateUnderlinePosition(activeSection);
+    }
+  };
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleResize);
+    
+    // Recalculate on font load
+    if (document.fonts) {
+      document.fonts.ready.then(() => {
+        if (activeSection) {
+          updateUnderlinePosition(activeSection);
         }
+      });
+    }
+
+    handleScroll(); // Initial call
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
       }
     };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [activeSection]);
 
   return (
     <>
@@ -78,22 +184,37 @@ export default function Navbar() {
             </a>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-8 relative">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
+                  ref={(el) => {
+                    if (el) {
+                      linksRef.current.set(link.href, el);
+                    } else {
+                      linksRef.current.delete(link.href);
+                    }
+                  }}
+                  onClick={() => handleLinkClick(link.href)}
                   className={`relative text-[1.05rem] font-medium transition-colors hover:text-white focus:text-white focus:outline-none focus:ring-2 focus:ring-[#EF2B2D] focus:ring-offset-2 focus:ring-offset-[#070707] rounded px-2 py-1 ${
                     activeSection === link.href ? "text-white" : "text-zinc-400"
                   }`}
                 >
                   {link.name}
-                  {/* Sliding red underline */}
-                  {activeSection === link.href && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#EF2B2D]" />
-                  )}
                 </a>
               ))}
+              
+              {/* Sliding red underline */}
+              {underlineStyle && (
+                <span
+                  className="absolute bottom-0 h-0.5 bg-[#EF2B2D] transition-all duration-300 ease-out"
+                  style={{
+                    left: `${underlineStyle.left}px`,
+                    width: `${underlineStyle.width}px`,
+                  }}
+                />
+              )}
             </div>
 
             {/* Mobile menu button */}
@@ -132,7 +253,7 @@ export default function Navbar() {
                 href={link.href}
                 className="text-5xl font-bold uppercase text-white hover:text-[#EF2B2D] transition-colors focus:outline-none focus:text-[#EF2B2D]"
                 style={{ fontFamily: "var(--font-oswald)" }}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => handleLinkClick(link.href)}
               >
                 {link.name}
               </a>

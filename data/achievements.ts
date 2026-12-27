@@ -6,7 +6,7 @@ export interface Certificate {
   date: string;
   image?: string;
   tags?: string[];
-  group: "professional" | "event";
+  group: "professional" | "course" | "event";
   category?: "Course" | "Seminar" | "Workshop" | "Hackathon";
   verifyLink?: string;
 }
@@ -54,13 +54,33 @@ export const professionalCertifications: Certificate[] = [
     group: "professional",
     verifyLink: "https://drive.google.com/file/d/1-ZOCsoKdfVxFZ6_sVidL0MXpnkpBxTfB/view",
   },
+];
+
+export const courses: Certificate[] = [
   {
     id: "claude101",
     title: "Claude 101",
     organization: "Anthropic",
     date: "",
-    group: "professional",
+    image: "/certificates/courses/claude-101.png",
+    group: "course",
     verifyLink: "https://drive.google.com/file/d/10_dwXuUON0NTfb8s9tVkqfokISPVd4rR/view",
+  },
+  {
+    id: "intro-cybersecurity",
+    title: "Introduction to Cybersecurity",
+    organization: "",
+    date: "",
+    image: "/certificates/courses/intcyb.png",
+    group: "course",
+  },
+  {
+    id: "uiux-flyrank",
+    title: "UI/UX Design - Certificate of Completion",
+    organization: "FlyRank AI",
+    date: "",
+    image: "/certificates/courses/flyrank.png",
+    group: "course",
   },
 ];
 
