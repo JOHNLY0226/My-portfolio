@@ -1,7 +1,6 @@
 "use client";
 
 import type { PointerEvent } from "react";
-import SpecularButton from "../ui/SpecularButton";
 
 const STATS = [
   ["03+", "Projects"],
@@ -46,15 +45,7 @@ export default function HeroPoster() {
           Crafting elegant digital experiences with modern web technologies.
           Passionate about clean code and thoughtful design.
         </p>
-        <SpecularButton
-          size="lg"
-          textColor="#ffffff"
-          lineColor="#EF2B2D"
-          followMouse
-          onClick={scrollToProjects}
-        >
-          See my projects
-        </SpecularButton>
+        <a href="#projects" className="hero-btn">See my projects</a>
       </div>
 
       <dl className="stats">

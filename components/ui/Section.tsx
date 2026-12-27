@@ -1,4 +1,6 @@
-import { ReactNode } from "react";
+"use client";
+
+import { ReactNode, useEffect, useRef } from "react";
 
 interface SectionProps {
   id: string;
@@ -6,11 +8,38 @@ interface SectionProps {
   titleRight?: ReactNode;
   children: ReactNode;
   className?: string;
+  disableFadeUp?: boolean;
 }
 
-export default function Section({ id, title, titleRight, children, className = "" }: SectionProps) {
+export default function Section({ id, title, titleRight, children, className = "", disableFadeUp = false }: SectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (disableFadeUp || id === "projects") return;
+
+    const section = sectionRef.current;
+    if (!section) return;
+
+    section.classList.add("fade-up-section");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [disableFadeUp, id]);
+
   return (
     <section
+      ref={sectionRef}
       id={id}
       className={`relative py-20 scroll-mt-16 ${className}`}
       style={{

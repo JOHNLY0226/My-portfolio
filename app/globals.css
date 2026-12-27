@@ -135,6 +135,294 @@ body::before {
 
 .intro > div { width: fit-content; }
 
+/* Hero button hover effect - light sweep and red glow */
+.intro button {
+  position: relative;
+  overflow: hidden;
+}
+
+.intro button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(239, 43, 45, 0.3), transparent);
+  transition: left 0.6s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.intro button:hover::before {
+  left: 100%;
+}
+
+.intro button:hover {
+  box-shadow: 0 0 20px rgba(239, 43, 45, 0.6), 0 0 40px rgba(239, 43, 45, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro button::before {
+    display: none;
+  }
+  .intro button:hover {
+    box-shadow: none;
+  }
+}
+
+/* Projects grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Project cards - all same height as "Coming soon" */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-radius: 0.75rem;
+  overflow: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+}
+
+/* Only hide and animate if JS is available */
+@media (scripting: enabled) {
+  .project-card:not(.project-card-visible) {
+    opacity: 0;
+    transform: translateY(30px);
+    transition-delay: calc(var(--stagger) * 0.1s);
+  }
+}
+
+.project-card-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 0.75rem;
+  padding: 2px;
+  background: transparent;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(239, 43, 45, 0.15),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.project-card:hover::before {
+  opacity: 1;
+  background: linear-gradient(135deg, #EF2B2D, #FF4245);
+}
+
+.project-card:hover::after {
+  opacity: 1;
+}
+
+.project-card:hover .project-card-img {
+  transform: scale(1.05);
+}
+
+/* Image container - fixed size matching "Coming soon" */
+.project-card-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #0F1110;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.project-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform 0.3s ease;
+}
+
+.project-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image:
+    linear-gradient(rgba(239, 43, 45, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(239, 43, 45, 0.15) 1px, transparent 1px);
+  background-size: 32px 32px;
+  border: 2px dashed #3a3a3a;
+}
+
+/* Content below image */
+.project-card-content {
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.project-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.project-card-number {
+  font-family: var(--font-oswald);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: #EF2B2D;
+}
+
+.project-card-title {
+  font-family: var(--font-oswald);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.project-card-description {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #a3a3a3;
+  flex: 1;
+}
+
+.project-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.project-card-tech {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #71717a;
+}
+
+.project-card-link {
+  color: #71717a;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.project-card-link:hover {
+  color: #EF2B2D;
+}
+
+/* Disable effects on "Coming soon" card */
+.project-card-no-hover:hover {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.project-card-no-hover:hover::before,
+.project-card-no-hover:hover::after {
+  opacity: 0;
+}
+
+.project-card-no-hover .project-card-img {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  
+  .project-card:hover {
+    transform: none;
+  }
+  
+  .project-card:hover .project-card-img {
+    transform: none;
+  }
+  
+  .project-card::after {
+    display: none;
+  }
+}
+
+/* Fade-up animation for sections */
+.fade-up-section {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Only hide and animate if JS is available */
+@media (scripting: enabled) {
+  .fade-up-section:not(.visible) {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+.fade-up-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* Skills cards */
 .skill-card {
   min-height: 320px;
@@ -449,3 +737,84 @@ body::before {
     opacity: 1;
   }
 }
+
+/* See my projects button */
+.intro a.hero-btn {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  width: fit-content;
+  padding: 1rem 2rem;
+  border: 1px solid #ef2b2d;
+  border-radius: 12px;
+  background: rgb(239 43 45 / .12);
+  color: #fff;
+  transition: transform .25s, background-color .25s;
+  animation: btn-glow 2.5s ease-in-out infinite;
+}
+.intro a.hero-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 35%;
+  background: rgb(255 255 255 / .35);
+  transform: skewX(-20deg);
+  transition: left .6s ease;
+}
+.intro a.hero-btn:hover { background: #ef2b2d; transform: translateY(-3px); }
+.intro a.hero-btn:hover::after { left: 130%; }
+@keyframes btn-glow {
+  50% { box-shadow: 0 0 24px rgb(239 43 45 / .7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro a.hero-btn { animation: none; }
+  .intro a.hero-btn::after { display: none; }
+}
+/* Specular-style button */
+@property --shine { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.intro a.hero-btn, .intro a.hero-btn:hover {
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14);
+  backdrop-filter: blur(8px);
+  animation: none;
+}
+.intro a.hero-btn::after, .intro a.hero-btn:hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  padding: 1.5px;
+  border-radius: inherit;
+  transform: none;
+  transition: none;
+  pointer-events: none;
+  background: conic-gradient(from var(--shine),
+    transparent 0 8%, #ef2b2d 16%, #fff 20%, #ef2b2d 24%, transparent 32% 58%,
+    #ef2b2d 68%, #ff9a9b 70%, #ef2b2d 72%, transparent 82%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: shine 4s linear infinite;
+}
+.intro a.hero-btn:hover { background: rgb(239 43 45 / .14); }
+.intro a.hero-btn:hover::after { animation-duration: 1.8s; }
+@keyframes shine { to { --shine: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .intro a.hero-btn::after { display: block; animation: none; }
+}
+
+/* Project card format */
+.projects-grid { align-items: stretch; }
+.projects-grid > * { height: 100%; }
+.project-card { height: 100%; overflow: hidden; border: 1px solid #3a2224; border-radius: 16px; background: #0f1110; }
+.project-card:hover { border-color: #ef2b2d; box-shadow: 0 0 28px rgb(239 43 45 / .3); }
+.project-card-image { aspect-ratio: 4 / 3; border-radius: 0; border-bottom: 1px solid #3a2224; }
+.project-card-content { flex: 1; padding: 1.25rem; }
+.project-card-footer { margin-top: auto; padding-top: .75rem; border-top: 1px solid #241e1e; }
+.project-card-no-hover { border-style: dashed; }
+.project-card-no-hover:hover { border-color: #3a2224; }
+.project-card-placeholder { border: 0; }
