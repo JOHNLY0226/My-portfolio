@@ -4,65 +4,93 @@ import { useEffect, useState, useRef } from "react";
 import Section from "../ui/Section";
 import { workExperience, leadershipExperience } from "@/data/experience";
 
+const quotes = [
+  "Good work is not just what you build, but who you build it with.",
+  "Lead by helping others move forward.",
+  "Stay curious. Every bug teaches something.",
+  "Small steps, shipped often, become big things.",
+];
+
 export default function Experience() {
   const [typedText, setTypedText] = useState("");
   const [showCursor, setShowCursor] = useState(true);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const [isSticky, setIsSticky] = useState(true);
+  const [laptopVisible, setLaptopVisible] = useState(false);
+  const [lidOpen, setLidOpen] = useState(false);
+  
+  const sectionRef = useRef<HTMLElement>(null);
 
   const codeText = `const developer = {\n  name: "Johnly Carable",\n  role: "Full-Stack Developer"\n};`;
 
-  // Check if panel should be sticky
+  // Laptop opening and typing animation
   useEffect(() => {
-    const checkStickyFit = () => {
-      if (panelRef.current) {
-        const panelHeight = panelRef.current.scrollHeight;
-        const viewportHeight = window.innerHeight;
-        const navbarHeight = 80; // Approximate navbar height
-        setIsSticky(panelHeight + navbarHeight < viewportHeight);
-      }
-    };
+    const section = sectionRef.current;
+    if (!section) return;
 
-    checkStickyFit();
-    window.addEventListener("resize", checkStickyFit);
-    return () => window.removeEventListener("resize", checkStickyFit);
-  }, []);
-
-  // Typing animation
-  useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     
     if (prefersReducedMotion) {
+      setLaptopVisible(true);
+      setLidOpen(true);
       setTypedText(codeText);
       setShowCursor(false);
       return;
     }
 
-    let index = 0;
-    const typingSpeed = 50;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            // Reset and replay animation
+            setLaptopVisible(false);
+            setLidOpen(false);
+            setTypedText("");
+            setShowCursor(true);
 
-    const typeInterval = setInterval(() => {
-      if (index < codeText.length) {
-        setTypedText(codeText.slice(0, index + 1));
-        index++;
-      } else {
-        clearInterval(typeInterval);
-      }
-    }, typingSpeed);
+            // Laptop appears
+            setTimeout(() => setLaptopVisible(true), 100);
+            
+            // Lid opens
+            setTimeout(() => setLidOpen(true), 400);
+            
+            // Start typing after lid opens
+            setTimeout(() => {
+              let index = 0;
+              const typingSpeed = 50;
+
+              const typeInterval = setInterval(() => {
+                if (index < codeText.length) {
+                  setTypedText(codeText.slice(0, index + 1));
+                  index++;
+                } else {
+                  clearInterval(typeInterval);
+                }
+              }, typingSpeed);
+            }, 900);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  // Cursor blink
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
 
     const cursorInterval = setInterval(() => {
       setShowCursor((prev) => !prev);
     }, 530);
 
-    return () => {
-      clearInterval(typeInterval);
-      clearInterval(cursorInterval);
-    };
+    return () => clearInterval(cursorInterval);
   }, []);
 
   return (
-    <Section id="experience" title="Experience">
-      <div className="experience-layout">
+    <Section id="experience" title="Experience" disableFadeUp>
+      <div className="experience-layout" ref={sectionRef as any}>
         {/* Left column: Timelines (65%) */}
         <div className="experience-timeline">
           {/* Work Section */}
@@ -239,24 +267,28 @@ export default function Experience() {
           </div>
         </div>
 
-        {/* Right column: Quote card and laptop (35%) */}
+        {/* Right column: Quote cards and laptop (35%) */}
         <div 
-          ref={panelRef}
-          className={`experience-panel ${isSticky ? "experience-panel-sticky" : ""}`}
+          className="experience-panel experience-panel-sticky"
         >
-          {/* Quote card */}
-          <div className="quote-card">
-            <svg className="quote-mark" viewBox="0 0 50 50" fill="currentColor">
-              <path d="M5 20c0-8.837 7.163-16 16-16v8c-4.418 0-8 3.582-8 8v2h8v18H5V20zm24 0c0-8.837 7.163-16 16-16v8c-4.418 0-8 3.582-8 8v2h8v18H29V20z" />
-            </svg>
-            <p className="quote-text">
-              Good work is not just what you build, but who you build it with.
-            </p>
-            <p className="quote-author">— Johnly</p>
-          </div>
+          {/* Quote cards - multiple stacked */}
+          {quotes.map((quote, index) => (
+            <div 
+              key={index}
+              className="quote-card"
+            >
+              <svg className="quote-mark" viewBox="0 0 50 50" fill="currentColor">
+                <path d="M5 20c0-8.837 7.163-16 16-16v8c-4.418 0-8 3.582-8 8v2h8v18H5V20zm24 0c0-8.837 7.163-16 16-16v8c-4.418 0-8 3.582-8 8v2h8v18H29V20z" />
+              </svg>
+              <p className="quote-text">
+                {quote}
+              </p>
+              <p className="quote-author">— Johnly</p>
+            </div>
+          ))}
 
-          {/* CSS Laptop */}
-          <div className="css-laptop">
+          {/* CSS Laptop with opening animation */}
+          <div className={`css-laptop ${laptopVisible ? "laptop-visible" : ""} ${lidOpen ? "laptop-lid-open" : ""}`}>
             {/* Laptop screen */}
             <div className="laptop-screen">
               {/* Window header */}
