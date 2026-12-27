@@ -73,7 +73,7 @@ export default function Resume() {
             {/* Preview image */}
             <div className="relative aspect-[8.5/11] overflow-hidden bg-[#070707]">
               <img
-                src="/resume-1.png"
+                src="/resume/resume-1.png"
                 alt="Resume preview"
                 className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
               />
@@ -142,7 +142,7 @@ export default function Resume() {
             {/* Action buttons */}
             <div className="flex gap-4 p-6 border-b border-[#241E1E]">
               <a
-                href="/resume.pdf"
+                href="/resume/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 inline-flex items-center justify-center gap-3 px-6 py-3 bg-[#EF2B2D] hover:bg-[#FF4245] text-white font-bold uppercase transition-colors rounded-lg focus:outline-none focus:ring-2 focus:ring-[#EF2B2D]"
@@ -154,7 +154,7 @@ export default function Resume() {
                 Open PDF
               </a>
               <a
-                href="/resume.pdf"
+                href="/resume/resume.pdf"
                 download
                 className="flex-1 inline-flex items-center justify-center gap-3 px-6 py-3 bg-transparent border-2 border-[#EF2B2D] hover:bg-[#EF2B2D] text-[#EF2B2D] hover:text-white font-bold uppercase transition-colors rounded-lg focus:outline-none focus:ring-2 focus:ring-[#EF2B2D]"
                 style={{ fontFamily: "var(--font-oswald)" }}
@@ -170,14 +170,14 @@ export default function Resume() {
             <div className="overflow-y-auto flex-1 p-6 space-y-6">
               <div className="bg-white rounded-lg overflow-hidden">
                 <img
-                  src="/resume-1.png"
+                  src="/resume/resume-1.png"
                   alt="Resume page 1"
                   className="w-full h-auto"
                 />
               </div>
               <div className="bg-white rounded-lg overflow-hidden">
                 <img
-                  src="/resume-2.png"
+                  src="/resume/resume-2.png"
                   alt="Resume page 2"
                   className="w-full h-auto"
                 />

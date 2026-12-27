@@ -1,11 +1,11 @@
-import Navbar from "@/components/Navbar";
-import HeroPoster from "@/components/HeroPoster";
-import SelectedProjects from "@/components/SelectedProjects";
-import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
-import Certificates from "@/components/Certificates";
-import Resume from "@/components/Resume";
-import Contact from "@/components/Contact";
+import Navbar from "@/components/layout/Navbar";
+import HeroPoster from "@/components/sections/HeroPoster";
+import SelectedProjects from "@/components/sections/SelectedProjects";
+import Skills from "@/components/sections/Skills";
+import Experience from "@/components/sections/Experience";
+import Certificates from "@/components/sections/Certificates";
+import Resume from "@/components/sections/Resume";
+import Contact from "@/components/layout/Contact";
 
 export default function Home() {
   return (

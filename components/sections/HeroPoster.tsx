@@ -1,7 +1,7 @@
 "use client";
 
 import type { PointerEvent } from "react";
-import ElectricBorder from "./ElectricBorder";
+import ElectricBorder from "../ui/ElectricBorder";
 
 const STATS = [
   ["03+", "Projects"],
@@ -25,7 +25,7 @@ export default function HeroPoster() {
       <div className="beams" aria-hidden><i /><i /><i /></div>
 
       <h1 className="giant">PORTFOLIO</h1>
-      <img className="portrait" src="/portrait.png" alt="Johnly Carable" />
+      <img className="portrait" src="/images/portrait.png" alt="Johnly Carable" />
 
       <div className="intro">
         <p className="subtitle">IT Student / Full-Stack Developer</p>

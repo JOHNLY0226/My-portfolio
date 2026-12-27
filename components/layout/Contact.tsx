@@ -111,7 +111,7 @@ export default function Contact() {
 
               {/* Download Resume button */}
               <a
-                href="/resume.pdf"
+                href="/resume/resume.pdf"
                 download
                 className="group inline-flex items-center justify-center gap-3 px-6 py-4 bg-transparent border-2 border-[#EF2B2D] hover:bg-[#EF2B2D] text-[#EF2B2D] hover:text-white font-bold uppercase transition-colors rounded-lg focus:outline-none focus:ring-2 focus:ring-[#EF2B2D] focus:ring-offset-2 focus:ring-offset-[#070707]"
                 style={{ fontFamily: "var(--font-oswald)" }}
