@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+body { background: #070707; color: #f5f5f5; }
+
+.hero { --x: 50%; --y: 35%; position: relative; isolation: isolate; overflow: hidden; height: 100svh; min-height: 600px; container-type: inline-size; }
+
+.grid-wall, .grid-spot, .grid-floor {
+  position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background-image:
+    linear-gradient(rgb(239 43 45 / .28) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(239 43 45 / .28) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.grid-wall { animation: drift 7s linear infinite; mask-image: radial-gradient(circle at 50% 35%, #000, transparent 75%); }
+.grid-spot { animation: drift 7s linear infinite; filter: brightness(1.8) drop-shadow(0 0 6px #ef2b2d); mask-image: radial-gradient(220px at var(--x) var(--y), #000, transparent); }
+.grid-floor {
+  inset: auto -50% 0; height: 55%;
+  transform-origin: bottom; transform: perspective(420px) rotateX(60deg);
+  animation: drift 2s linear infinite;
+  mask-image: linear-gradient(transparent, #000 65%);
+}
+@keyframes drift { to { background-position: 0 56px; } }
+
+/* red light running down the grid lines */
+.beams i { position: absolute; z-index: -1; top: -200px; width: 2px; height: 200px; background: linear-gradient(transparent, #ff4a4c); animation: fall 4s linear infinite; }
+.beams i:nth-child(1) { left: 224px; }
+.beams i:nth-child(2) { left: 1008px; animation-delay: 1.4s; }
+.beams i:nth-child(3) { left: 1568px; animation-delay: 2.7s; }
+@keyframes fall { to { transform: translateY(calc(100svh + 400px)); } }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.5rem 3%; font-size: .85rem; color: #a3a3a3; }
+.status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #ef2b2d; box-shadow: 0 0 10px #ef2b2d; }
+
+.giant {
+  position: absolute; top: 13svh; left: 0; right: 0; text-align: center; white-space: nowrap;
+  font-family: var(--font-oswald); font-weight: 700; font-size: min(23cqw, 58svh); line-height: 1.15; letter-spacing: -.03em;
+  background: linear-gradient(#e0242a 20%, #8f1719 65%, #2a0808); background-clip: text; color: transparent;
+}
+/* thin outline that passes in front of you */
+.outline { z-index: 2; background: none; -webkit-text-stroke: 1.5px rgb(255 255 255 / .28); pointer-events: none; mask-image: linear-gradient(transparent 40%, #000 75%); }
+
+.portrait { position: absolute; z-index: 1; bottom: 0; left: 50%; height: 90%; width: auto; max-width: none; transform: translateX(-50%); mask-image: linear-gradient(#000 78%, transparent); }
+
+.intro { position: absolute; z-index: 3; left: 3%; bottom: 5svh; max-width: 30rem; text-shadow: 0 2px 14px #000; }
+.subtitle { font-size: 1.05rem; color: #a3a3a3; margin-bottom: .5rem; text-transform: uppercase; letter-spacing: .05em; }
+.hello { font-family: var(--font-playfair); font-style: italic; font-size: 1.8rem; color: #d4d4d8; }
+.intro h2 { font-family: var(--font-oswald); font-weight: 700; text-transform: uppercase; font-size: min(7cqw, 12svh); line-height: 1.02; }
+.bio { margin: .75rem 0 1.25rem; font-size: 1.15rem; line-height: 1.6; color: #b4b4bb; max-width: 30rem; }
+.intro a { display: block; padding: .8rem 1.4rem; font-weight: 700; font-size: 1.1rem; }
+
+.stats { position: absolute; z-index: 3; right: 3%; bottom: 5svh; display: grid; gap: 1rem; text-align: right; }
+.stats dt { font-family: var(--font-oswald); font-weight: 700; font-size: 3.25rem; line-height: 1; color: #ef2b2d; }
+.stats dd { font-size: 1rem; color: #8b8b93; }
+
+@media (max-width: 700px) {
+  .hero { height: auto; display: flex; flex-direction: column; }
+  .giant { top: 12svh; }
+  .portrait { position: relative; left: auto; transform: none; align-self: center; height: 55svh; }
+  .intro, .stats { position: relative; left: auto; right: auto; bottom: auto; margin: 0 6% 2rem; }
+  .stats { grid-auto-flow: column; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-wall, .grid-spot, .grid-floor { animation: none; }
+  .beams { display: none; }
+  html { scroll-behavior: auto; }
+}
+
+.intro > div { width: fit-content; }
